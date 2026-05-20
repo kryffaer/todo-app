@@ -1,38 +1,273 @@
+/* Body стили */
+body {
+  min-block-size: 100dvb;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  font-family: 'Inter', Helvetica, sans-serif;
+  color: #fff;
+  background-color: #000;
+  margin: 0;
+}
+
+/* App контейнер */
 .App {
+  grid-row: 1/2;
+  padding-block-start: 50px;
+}
+
+/* Заголовок */
+.to-do__title {
+  font-weight: 900;
+  font-size: 60px;
+  line-height: 73px;
   text-align: center;
+  color: #fff;
+  margin: 0;
+  padding-inline-start: 50px;
+  padding-inline-end: 50px;
+  margin-block-end: 100px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Форма */
+.to-do__form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-block-start: 0;
+  margin-block-end: 50px;
+  max-width: 650px;
+  margin-inline: auto;
+  padding-inline: 25px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Поле ввода */
+.to-do__input {
+  flex-grow: 1;
+  border-radius: 5px;
+  border: none;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 29px;
+  text-align: center;
+  color: #000;
+  background-color: #fff;
+  padding: 20px 10px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.to-do__input::placeholder {
+  font-size: 24px;
+  line-height: 29px;
+  color: #bfbfbf;
+}
+
+.to-do__input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #6f6f6f;
+}
+
+/* Кнопка отправки */
+.to-do__submit {
+  min-inline-size: 180px;
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 29px;
+  text-align: center;
+  color: #000;
+  background-color: #fff;
+  padding: 20px 10px;
+  transition: opacity 0.2s;
+}
+
+.to-do__submit:hover {
+  opacity: 0.8;
+}
+
+/* Список задач */
+.to-do__list {
   display: flex;
   flex-direction: column;
+  gap: 15px;
+  list-style-type: none;
+  margin: 0;
+  padding-block-start: 0;
+  padding-inline-start: 0;
+  max-width: 650px;
+  margin-inline: auto;
+  padding-inline: 25px;
+}
+
+/* Элемент задачи */
+.to-do__item {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 15px;
+  border: 1px solid #6f6f6f;
+  border-radius: 5px;
+  padding: 40px 45px;
 }
 
-.App-link {
-  color: #61dafb;
+/* Текст задачи */
+.to-do__item-text {
+  flex-grow: 1;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 29px;
+  color: #fff;
+  padding-inline-end: 50px;
+  word-break: break-word;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Контейнер кнопок */
+.to-do__item-buttons {
+  display: flex;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+/* Кнопки действий */
+.to-do__item-button {
+  flex-shrink: 0;
+  inline-size: 30px;
+  aspect-ratio: 1/1;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  transition: opacity 0.2s;
+}
+
+.to-do__item-button:hover {
+  opacity: 0.7;
+}
+
+/* Режим редактирования */
+.to-do__edit-mode {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  align-items: center;
+}
+
+.to-do__edit-input {
+  flex-grow: 1;
+  border-radius: 5px;
+  border: none;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 29px;
+  text-align: center;
+  color: #000;
+  background-color: #fff;
+  padding: 20px 10px;
+}
+
+.to-do__edit-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #6f6f6f;
+}
+
+.to-do__edit-save {
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+  font-weight: 900;
+  font-size: 18px;
+  text-align: center;
+  color: #000;
+  background-color: #fff;
+  padding: 15px 20px;
+  transition: opacity 0.2s;
+}
+
+.to-do__edit-save:hover {
+  opacity: 0.8;
+}
+
+.to-do__edit-cancel {
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid #6f6f6f;
+  font-weight: 900;
+  font-size: 18px;
+  text-align: center;
+  color: #fff;
+  background-color: transparent;
+  padding: 15px 20px;
+  transition: opacity 0.2s;
+}
+
+.to-do__edit-cancel:hover {
+  opacity: 0.8;
+}
+
+/* Пустое состояние */
+.to-do__empty {
+  text-align: center;
+  font-weight: 900;
+  font-size: 24px;
+  color: #6f6f6f;
+  padding: 50px;
+}
+
+/* Футер */
+.footer {
+  grid-row: -1/-2;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+  color: #898989;
+  padding-block-start: 50px;
+  padding-block-end: 50px;
+}
+
+/* Режим редактирования inline */
+.to-do__edit-input-inline {
+  flex-grow: 1;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 29px;
+  color: #fff;
+  background-color: transparent;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  outline: none;
+  font-family: inherit;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  min-width: 0;
+  height: 29px;
+}
+
+.to-do__edit-input-inline:focus {
+  outline: none;
+  border-color: #fff;
+}
+
+/* Типы кнопок с картинками */
+.to-do__item-button_type_delete {
+  background-image: url('http://localhost:3000/images/Delete.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.to-do__item-button_type_duplicate {
+  background-image: url('http://localhost:3000/images/Duplicate.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.to-do__item-button_type_edit {
+  background-image: url('http://localhost:3000/images/Edit.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
